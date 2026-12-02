@@ -14,9 +14,20 @@ def home_dashboard(df):
     st.markdown(
         """
         <section class="hero">
+          <div class="hero-copy">
             <div class="hero-kicker">Your music universe</div>
-            <h1>Find the signal in every song.</h1>
+            <h1>Find the signal<br><span>in every song.</span></h1>
             <p>Explore the sound, energy, and popularity patterns hidden across generations of Spotify tracks.</p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="music-orb">♫</div>
+            <div class="assistant-card">
+              <div class="assistant-title">✦ AI music assistant</div>
+              <div class="assistant-copy">A fresh look at your sound library</div>
+              <div class="sound-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="assistant-chip">Your sound, decoded</span>
+            </div>
+          </div>
         </section>
         """,
         unsafe_allow_html=True,
@@ -50,17 +61,15 @@ def home_dashboard(df):
 
     st.markdown('<div class="section-label">Popular right now</div>', unsafe_allow_html=True)
 
-    # ======================
-    # TOP 100 ARTISTS
-    # ======================
-
-    st.subheader("🏆 Top 100 Artists")
+    chart_artists, chart_tracks = st.columns(2)
+    with chart_artists:
+        st.subheader("🏆 Top Artists")
 
     top_artists = (
         df.groupby("artists")["popularity"]
         .mean()
         .sort_values(ascending=False)
-        .head(100)
+        .head(15)
         .reset_index()
     )
 
@@ -70,26 +79,24 @@ def home_dashboard(df):
         y="artists",
         orientation="h",
         color="popularity",
-        color_continuous_scale=["#1d6b49", "#29e887"],
+        color_continuous_scale=["#6abcf5", "#5377e7", "#9d63e8"],
     )
+    fig_artists.update_layout(template="plotly_white", height=450, coloraxis_showscale=False)
+    fig_artists.update_xaxes(showgrid=True, gridcolor="#eaf0f8")
+    fig_artists.update_yaxes(showgrid=False)
 
-    st.plotly_chart(
-        fig_artists,
-        use_container_width=True
-    )
+    with chart_artists:
+        st.plotly_chart(fig_artists, use_container_width=True)
 
-    # ======================
-    # TOP 200 SONGS
-    # ======================
-
-    st.subheader("🎶 Top 200 Songs")
+    with chart_tracks:
+        st.subheader("🎶 Top Tracks")
 
     top_songs = (
         df.sort_values(
             "popularity",
             ascending=False
         )
-        .head(200)
+        .head(15)
     )
 
     fig_songs = px.bar(
@@ -98,13 +105,14 @@ def home_dashboard(df):
         y="name",
         orientation="h",
         color="popularity",
-        color_continuous_scale=["#263a83", "#6a8cff"],
+        color_continuous_scale=["#64c8ee", "#6381ed", "#b060e4"],
     )
+    fig_songs.update_layout(template="plotly_white", height=450, coloraxis_showscale=False)
+    fig_songs.update_xaxes(showgrid=True, gridcolor="#eaf0f8")
+    fig_songs.update_yaxes(showgrid=False)
 
-    st.plotly_chart(
-        fig_songs,
-        use_container_width=True
-    )
+    with chart_tracks:
+        st.plotly_chart(fig_songs, use_container_width=True)
 
     # ======================
     # POPULARITY TREND
@@ -122,9 +130,12 @@ def home_dashboard(df):
         trend,
         x="year",
         y="popularity",
-        markers=True
+        markers=True,
+        template="plotly_white",
     )
-    fig_trend.update_traces(line_color="#29e887", marker_color="#f5f7fb")
+    fig_trend.update_traces(line_color="#5179e8", marker_color="#9a5ce5", line_width=3)
+    fig_trend.update_layout(height=390)
+    fig_trend.update_yaxes(showgrid=True, gridcolor="#eaf0f8")
 
     st.plotly_chart(
         fig_trend,
@@ -142,7 +153,9 @@ def home_dashboard(df):
         fig_pop = px.histogram(
             df,
             x="popularity",
-            nbins=50
+            nbins=50,
+            template="plotly_white",
+            color_discrete_sequence=["#6c8ded"],
         )
 
         st.plotly_chart(
@@ -155,7 +168,9 @@ def home_dashboard(df):
         fig_energy = px.histogram(
             df,
             x="energy",
-            nbins=50
+            nbins=50,
+            template="plotly_white",
+            color_discrete_sequence=["#aa69df"],
         )
 
         st.plotly_chart(
