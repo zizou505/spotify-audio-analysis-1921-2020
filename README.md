@@ -36,10 +36,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Start the app on Windows:
+Run the app on Windows using the working project and virtual-environment paths:
 
 ```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py
+cd C:\Users\AZIZ\Desktop\spotify\spotify-audio-analysis-1921-2020
+& C:\Users\AZIZ\spotify-audio-analysis-1921-2020\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
 On macOS or Linux, activate the environment and run Streamlit:
