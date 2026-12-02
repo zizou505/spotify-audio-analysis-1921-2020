@@ -2,6 +2,23 @@
 
 A Python project for exploring Spotify track data through an interactive Streamlit dashboard, data-preparation scripts, and standalone AI analysis examples.
 
+## Dashboard preview
+
+The refreshed dashboard uses a dark, Spotify-inspired interface with animated
+hero accents, glowing green highlights, and glass-style metric cards. It has
+three pages:
+
+- **Home Dashboard** — track and artist metrics, top artists and songs,
+  popularity trends, distributions, and a top-tracks table.
+- **Music Explorer** — search the catalog by song title and filter by
+  popularity.
+- **Audio Analysis** — inspect audio-feature correlations and feature
+  distributions.
+
+To preview the design locally, install the requirements and run the app using
+the commands below. Streamlit will print a local URL (usually
+`http://localhost:8501`) to open in your browser.
+
 ## Dashboard features
 
 The Streamlit app (`app.py`) has three pages:
