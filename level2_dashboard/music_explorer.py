@@ -2,7 +2,16 @@ import streamlit as st
 
 def music_explorer(df):
 
-    st.title("🎵 Music Explorer")
+    st.markdown(
+        """
+        <div class="hero">
+            <div class="hero-kicker">Discover</div>
+            <h1>Explore your next favorite.</h1>
+            <p>Search through the catalog and tune the popularity range to find a track that fits the moment.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     search = st.text_input("Search a song")
 
@@ -27,6 +36,8 @@ def music_explorer(df):
             )
         ]
 
+    st.caption(f"{len(filtered):,} tracks match your current filters")
+
     st.dataframe(
         filtered[
             [
@@ -35,5 +46,7 @@ def music_explorer(df):
                 "popularity",
                 "release_date"
             ]
-        ]
+        ],
+        height=620,
+        use_container_width=True,
     )

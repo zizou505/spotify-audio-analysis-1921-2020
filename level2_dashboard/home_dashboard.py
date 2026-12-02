@@ -11,7 +11,16 @@ def home_dashboard(df):
         errors="coerce"
     ).dt.year
 
-    st.title("🎵 Spotify Analytics Dashboard")
+    st.markdown(
+        """
+        <section class="hero">
+            <div class="hero-kicker">Your music universe</div>
+            <h1>Find the signal in every song.</h1>
+            <p>Explore the sound, energy, and popularity patterns hidden across generations of Spotify tracks.</p>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
 
     # ======================
     # KPI CARDS
@@ -39,7 +48,7 @@ def home_dashboard(df):
         df.loc[df["popularity"].idxmax(), "name"]
     )
 
-    st.divider()
+    st.markdown('<div class="section-label">Popular right now</div>', unsafe_allow_html=True)
 
     # ======================
     # TOP 100 ARTISTS
@@ -60,7 +69,8 @@ def home_dashboard(df):
         x="popularity",
         y="artists",
         orientation="h",
-        color="popularity"
+        color="popularity",
+        color_continuous_scale=["#1d6b49", "#29e887"],
     )
 
     st.plotly_chart(
@@ -87,7 +97,8 @@ def home_dashboard(df):
         x="popularity",
         y="name",
         orientation="h",
-        color="popularity"
+        color="popularity",
+        color_continuous_scale=["#263a83", "#6a8cff"],
     )
 
     st.plotly_chart(
@@ -113,6 +124,7 @@ def home_dashboard(df):
         y="popularity",
         markers=True
     )
+    fig_trend.update_traces(line_color="#29e887", marker_color="#f5f7fb")
 
     st.plotly_chart(
         fig_trend,
