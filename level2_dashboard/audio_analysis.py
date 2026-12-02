@@ -4,7 +4,16 @@ import matplotlib.pyplot as plt
 
 def audio_analysis(df):
 
-    st.title("📊 Audio Analysis")
+    st.markdown(
+        """
+        <div class="hero">
+            <div class="hero-kicker">Sound intelligence</div>
+            <h1>Read the DNA of a track.</h1>
+            <p>Compare the audio features that shape mood, movement, and musical identity.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     features = [
         "danceability",
@@ -24,10 +33,13 @@ def audio_analysis(df):
 
     sns.heatmap(
         corr,
-        cmap="coolwarm",
+        cmap=sns.blend_palette(["#172956", "#6a8cff", "#29e887"], as_cmap=True),
         annot=True,
         ax=ax
     )
+    ax.set_facecolor("#121d2f")
+    fig.patch.set_facecolor("#121d2f")
+    ax.tick_params(colors="#dce6f7")
 
     st.pyplot(fig)
 
