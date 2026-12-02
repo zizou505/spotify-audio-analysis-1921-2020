@@ -4,9 +4,9 @@ A Python project for exploring Spotify track data through an interactive Streaml
 
 ## Dashboard preview
 
-The refreshed dashboard uses a bright, airy interface with a sky-blue and
-violet gradient hero, animated music assistant cards, floating visual accents,
-and soft white panels. It has three pages:
+The refreshed dashboard uses a dark, Spotify-inspired interface with animated
+hero accents, glowing green highlights, and glass-style metric cards. It has
+three pages:
 
 - **Home Dashboard** — track and artist metrics, top artists and songs,
   popularity trends, distributions, and a top-tracks table.
