@@ -1,31 +1,56 @@
 # Spotify Audio Analysis (1921-2020)
 
-A Python project for exploring Spotify track data through an interactive Streamlit dashboard, data-preparation scripts, and standalone AI analysis examples.
+A Python and Streamlit project for exploring Spotify track data. The dashboard reads `data/tracks.csv` and presents track popularity, release-year trends, and audio-feature analysis.
 
-## Dashboard preview
+## Dashboard
 
-The refreshed dashboard uses a bright, airy interface with a sky-blue and
-violet gradient hero, animated music assistant cards, floating visual accents,
-and soft white panels. It has three pages:
+The Streamlit app has three pages and a bright blue-violet visual theme with animated music-inspired accents, gradient headings, and white chart and metric cards.
 
-- **Home Dashboard** — track and artist metrics, top artists and songs,
-  popularity trends, distributions, and a top-tracks table.
-- **Music Explorer** — search the catalog by song title and filter by
-  popularity.
-- **Audio Analysis** — inspect audio-feature correlations and feature
-  distributions.
+### Home Dashboard
 
-To preview the design locally, install the requirements and run the app using
-the commands below. Streamlit will print a local URL (usually
-`http://localhost:8501`) to open in your browser.
+- Summary metrics for track count, distinct artist credits, average popularity, and the most popular track.
+- Top 15 artist credits by average popularity and top 15 tracks by popularity.
+- Average popularity by release year.
+- Popularity and energy distributions.
+- A table of the top 300 tracks.
 
-## Dashboard features
+### Music Explorer
 
-The Streamlit app (`app.py`) has three pages:
+- Search track names without case sensitivity.
+- Filter by popularity from 0 to 100.
+- Browse matching track names, artist credits, popularity, and release dates.
 
-- **Home Dashboard** — track and artist counts, average popularity, top song, top artists and songs, popularity trends, histograms, and a top-tracks table.
-- **Music Explorer** — search tracks by name, filter by popularity, and view track details.
-- **Audio Analysis** — explore correlations between audio features and view a histogram for a selected feature.
+### Audio Analysis
+
+- Correlation heatmap for danceability, energy, speechiness, acousticness, instrumentalness, liveness, valence, tempo, and popularity.
+- Select a feature to view its distribution.
+
+The animated assistant card is a visual design element; the dashboard does not connect to an AI service or Spotify API.
+
+## Run locally
+
+From the repository root, create a virtual environment and install dependencies:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Start the app on Windows:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+On macOS or Linux, activate the environment and run Streamlit:
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the local URL printed by Streamlit, usually `http://localhost:8501`. Run the command from the repository root so the app can find `data/tracks.csv`. The app resolves the CSV relative to `app.py`.
 
 ## Project structure
 
@@ -48,56 +73,17 @@ The Streamlit app (`app.py`) has three pages:
 │   ├── popularity_prediction.py
 │   └── recommendation_system.py
 ├── requirements.txt
-├── test_dataset.py
-└── README.md
+└── test_dataset.py
 ```
-
-## Setup and run
-
-Clone the repository and install its dependencies:
-
-```bash
-git clone https://github.com/zizou505/spotify-audio-analysis-1921-2020.git
-cd spotify-audio-analysis-1921-2020
-python -m venv .venv
-```
-
-Install the dependencies and start the dashboard from the repository root.
-On Windows, call the virtual environment's Python directly; this avoids
-PowerShell activation-policy issues.
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-On macOS/Linux, activate the environment and run the same app:
-
-```bash
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-streamlit run app.py
-```
-
-The app reads the track data from `data/tracks.csv`.
 
 ## Dataset inspection
 
-Run this helper from the repository root to print the track dataset's columns and first five rows:
+From the repository root, print the track CSV columns and first five rows:
 
 ```bash
 python test_dataset.py
 ```
 
-## Level 3 AI examples
+## Level 3 examples
 
-The scripts in `level3_ai/` are standalone examples; they are not dashboard pages. They expect a processed dataset at `data/processed/final_dataset.csv`, which is not included in the repository. The CSV should contain the columns used by each script: `decade`, `popularity`, `danceability`, `energy`, `tempo`, `valence`, and `acousticness`.
-
-After providing that file, run a script from the `level3_ai` directory, for example:
-
-```bash
-cd level3_ai
-python ai_insights.py
-```
-
-The other scripts can be run the same way using `popularity_prediction.py` or `recommendation_system.py`.
+The standalone scripts in `level3_ai/` are not connected to the Streamlit dashboard. They expect `data/processed/final_dataset.csv`, which is not included in the repository. The file should contain the columns needed by each script: `decade`, `popularity`, `danceability`, `energy`, `tempo`, `valence`, and `acousticness`.
